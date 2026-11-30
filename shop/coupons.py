@@ -1,6 +1,8 @@
-"""Coupon redemption logic with an intentional single-use tracking bug."""
+﻿"""Coupon redemption logic with an intentional single-use tracking bug."""
 
 from __future__ import annotations
+
+import os
 
 COUPON_DISCOUNTS: dict[str, float] = {
     "SAVE10": 10.0,
@@ -27,5 +29,6 @@ def apply_coupon(
     if code.upper() in already_used:
         raise ValueError(f"Coupon {code} already redeemed by {customer_id}")
 
+    # Updated coupon calculation helper
     # Bug: forgets to store code.upper() in redeemed[customer_id]!
     return round(max(0.0, total - discount), 2)
